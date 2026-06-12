@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Asesmen Diagnostik IPA Kelas 9</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+  :root {
+    --hijau: #1a7a4a;
+    --hijau-muda: #25a266;
+    --hijau-terang: #e6f7ef;
+    --biru: #1565c0;
+    --biru-muda: #e3f2fd;
+    --kuning: #f59e0b;
+    --kuning-muda: #fffbeb;
+    --merah: #dc2626;
+    --merah-muda: #fef2f2;
+    --abu: #6b7280;
+    --putih: #ffffff;
+    --bg: #f0f7f4;
+    --teks: #1a2e1f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--teks);
+    min-height: 100vh;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ===== LAYAR MULAI ===== */
+  #layar-mulai {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    background: linear-gradient(135deg, #1a7a4a 0%, #0d4d30 50%, #1565c0 100%);
+  }
+
+  .logo-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .logo-ipa {
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 36px;
+    border: 3px solid rgba(255,255,255,0.3);
+  }
+
+  .logo-header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.3;
+  }
+
+  .logo-header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 6px;
+  }
+
+  .kartu-mulai {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+
+  .kartu-mulai h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--hijau);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .input-grup {
+    margin-bottom: 16px;
+  }
+
+  .input-grup label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--abu);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .input-grup input, .input-grup select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    color: var(--teks);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-grup input:focus, .input-grup select:focus {
+    border-color: var(--hijau-muda);
+  }
+
+  .info-box {
+    background: var(--hijau-terang);
+    border-left: 4px solid var(--hijau-muda);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--hijau);
+  }
+
+  .info-box strong { display: block; margin-bottom: 4px; font-size: 14px; }
+
+  .btn-mulai {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--hijau), var(--hijau-muda));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(26,122,74,0.4);
+  }
+
+  .btn-mulai:active { transform: scale(0.98); }
+
+  /* ===== HEADER UJIAN ===== */
+  #layar-ujian { display: none; min-height: 100vh; flex-direction: column; }
+
+  .header-ujian {
+    background: linear-gradient(135deg, var(--hijau), var(--biru));
+    padding: 12px 16px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-nama {
+    font-size: 13px;
+    font-weight: 700;
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-timer {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .header-timer.warning { background: rgba(239,68,68,0.4); animation: pulse 1s infinite; }
+
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.7; } }
+
+  .progres-bar-wrap {
+    margin-top: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progres-bar {
+    height: 100%;
+    background: white;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  .progres-label {
+    font-size: 11px;
+    margin-top: 4px;
+    opacity: 0.85;
+    text-align: right;
+  }
+
+  /* ===== KONTEN SOAL ===== */
+  .konten-ujian {
+    padding: 16px;
+    flex: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+    padding-bottom: 100px;
+  }
+
+  /* Seksi header */
+  .seksi-header {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--hijau);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .seksi-judul {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--hijau);
+    margin-bottom: 4px;
+  }
+
+  .seksi-sub {
+    font-size: 13px;
+    color: var(--abu);
+  }
+
+  /* Stimulus */
+  .stimulus-box {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 2px solid #bae6fd;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .stimulus-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--biru);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stimulus-box p, .stimulus-box li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1e3a5f;
+  }
+
+  .stimulus-box ul, .stimulus-box ol {
+    padding-left: 18px;
+    margin-top: 6px;
+  }
+
+  .stimulus-gambar {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+    border: 1px solid #bae6fd;
+  }
+
+  /* Kartu soal */
+  .kartu-soal {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .kartu-soal.terjawab { border-color: var(--hijau-muda); }
+
+  .nomor-soal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--hijau);
+    color: white;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 800;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .soal-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+
+  .soal-teks {
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  /* Opsi pilihan ganda */
+  .opsi-pg {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    gap: 10px;
+  }
+
+  .opsi-pg:active { transform: scale(0.99); }
+  .opsi-pg.dipilih {
+    border-color: var(--hijau-muda);
+    background: var(--hijau-terang);
+  }
+
+  .opsi-huruf {
+    width: 24px; height: 24px;
+    background: #f3f4f6;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--abu);
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .opsi-pg.dipilih .opsi-huruf {
+    background: var(--hijau-muda);
+    color: white;
+  }
+
+  .opsi-teks { font-size: 14px; line-height: 1.5; flex: 1; }
+
+  /* PGK - Pilihan Ganda Kompleks */
+  .pgk-instruksi {
+    font-size: 12px;
+    color: var(--biru);
+    font-weight: 700;
+    background: var(--biru-muda);
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .opsi-pgk {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    gap: 10px;
+  }
+
+  .opsi-pgk.dipilih {
+    border-color: var(--biru);
+    background: var(--biru-muda);
+  }
+
+  .kotak-centang {
+    width: 20px; height: 20px;
+    border: 2px solid #d1d5db;
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+    transition: all 0.15s;
+  }
+
+  .opsi-pgk.dipilih .kotak-centang {
+    background: var(--biru);
+    border-color: var(--biru);
+    color: white;
+    font-size: 13px;
+  }
+
+  /* Benar Salah */
+  .bs-opsi-wrap {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .btn-bs {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-bs.benar.dipilih {
+    background: #d1fae5;
+    border-color: var(--hijau-muda);
+    color: var(--hijau);
+  }
+
+  .btn-bs.salah.dipilih {
+    background: #fee2e2;
+    border-color: var(--merah);
+    color: var(--merah);
+  }
+
+  /* Isian Singkat */
+  .isian-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-top: 8px;
+  }
+
+  .isian-input:focus { border-color: var(--hijau-muda); }
+
+  /* Badge terjawab */
+  .badge-jawab {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--hijau);
+    background: var(--hijau-terang);
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* Navigasi bawah */
+  .nav-bawah {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    padding: 12px 16px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 10px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .btn-nav {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--hijau-muda);
+    border-radius: 12px;
+    background: white;
+    color: var(--hijau);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-nav:active { transform: scale(0.98); }
+  .btn-nav.primer {
+    background: linear-gradient(135deg, var(--hijau), var(--hijau-muda));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 3px 12px rgba(26,122,74,0.35);
+  }
+
+  /* ===== NAVIGASI SEKSI ===== */
+  .seksi-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 12px 16px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    scrollbar-width: none;
+    position: sticky;
+    top: 73px;
+    z-index: 90;
+  }
+
+  .seksi-nav::-webkit-scrollbar { display: none; }
+
+  .tab-seksi {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid #e5e7eb;
+    background: white;
+    color: var(--abu);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .tab-seksi.aktif {
+    background: var(--hijau);
+    border-color: var(--hijau);
+    color: white;
+  }
+
+  /* ===== LAYAR SELESAI ===== */
+  #layar-selesai {
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a7a4a, #0d4d30);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    flex-direction: column;
+  }
+
+  .kartu-selesai {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 24px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+
+  .ikon-selesai { font-size: 60px; margin-bottom: 16px; }
+
+  .kartu-selesai h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--hijau);
+    margin-bottom: 8px;
+  }
+
+  .kartu-selesai p {
+    font-size: 14px;
+    color: var(--abu);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .ringkasan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .ringkasan-item {
+    background: var(--hijau-terang);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .ringkasan-item .angka {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--hijau);
+  }
+
+  .ringkasan-item .label {
+    font-size: 11px;
+    color: var(--abu);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== LAYAR GURU ===== */
+  #layar-guru { display: none; min-height: 100vh; background: var(--bg); }
+
+  .header-guru {
+    background: linear-gradient(135deg, var(--hijau), var(--biru));
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-guru h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .btn-logout {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .guru-konten { padding: 16px; max-width: 800px; margin: 0 auto; }
+
+  .stats-guru {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-kartu {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .stat-kartu .angka {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--hijau);
+  }
+
+  .stat-kartu .label {
+    font-size: 11px;
+    color: var(--abu);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .btn-export {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--biru), #1976d2);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(21,101,192,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .tabel-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 600px;
+  }
+
+  th {
+    background: var(--hijau);
+    color: white;
+    padding: 12px 10px;
+    font-size: 12px;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  td {
+    padding: 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+  }
+
+  tr:hover td { background: var(--hijau-terang); }
+
+  .badge-kelas {
+    background: var(--biru-muda);
+    color: var(--biru);
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .badge-skor {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .badge-skor.tinggi { color: var(--hijau); }
+  .badge-skor.sedang { color: var(--kuning); }
+  .badge-skor.rendah { color: var(--merah); }
+
+  /* ===== MODAL GURU ===== */
+  #modal-guru {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-konten {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .modal-konten h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    color: var(--teks);
+    margin-bottom: 8px;
+  }
+
+  .modal-konten p {
+    font-size: 13px;
+    color: var(--abu);
+    margin-bottom: 20px;
+  }
+
+  .modal-konten input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 20px;
+    text-align: center;
+    letter-spacing: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    outline: none;
+    margin-bottom: 16px;
+  }
+
+  .modal-konten input:focus { border-color: var(--hijau-muda); }
+
+  .modal-btn-grup { display: flex; gap: 10px; }
+
+  .modal-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .modal-btn.primer {
+    background: var(--hijau);
+    border-color: var(--hijau);
+    color: white;
+  }
+
+  /* ===== MODAL PERINGATAN ===== */
+  #modal-peringatan {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(220, 38, 38, 0.85);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .peringatan-konten {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    border-top: 6px solid var(--merah);
+  }
+
+  .peringatan-konten .ikon-warning { font-size: 50px; margin-bottom: 12px; }
+  .peringatan-konten h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    color: var(--merah);
+    margin-bottom: 8px;
+  }
+  .peringatan-konten p {
+    font-size: 14px;
+    color: var(--abu);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .counter-pelanggaran {
+    display: inline-block;
+    background: var(--merah-muda);
+    color: var(--merah);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  /* ===== OVERLAY FULLSCREEN ===== */
+  #overlay-fs {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px;
+    text-align: center;
+    color: white;
+  }
+
+  #overlay-fs .ikon { font-size: 60px; margin-bottom: 20px; }
+  #overlay-fs h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  #overlay-fs p { font-size: 14px; opacity: 0.8; line-height: 1.7; margin-bottom: 24px; }
+
+  .btn-kembali-fs {
+    padding: 14px 28px;
+    background: var(--merah);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ===== KONFIRMASI KIRIM ===== */
+  #modal-konfirmasi {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* Responsive nav bawah */
+  @media (max-width: 400px) {
+    .btn-nav { font-size: 12px; padding: 10px 8px; }
+    .konten-ujian { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== LAYAR MULAI ===== -->
+<div id="layar-mulai">
+  <div class="logo-header">
+    <div class="logo-ipa">🔬</div>
+    <h1>Asesmen Diagnostik IPA<br>Kelas 9 SMP</h1>
+    <p>Tahun Pelajaran 2024/2025</p>
+  </div>
+  <div class="kartu-mulai">
+    <h2>📝 Data Peserta</h2>
+    <div class="input-grup">
+      <label>Nama Lengkap</label>
+      <input type="text" id="input-nama" placeholder="Tulis nama lengkap kamu" autocomplete="off">
+    </div>
+    <div class="input-grup">
+      <label>Kelas</label>
+      <select id="input-kelas">
+        <option value="">-- Pilih Kelas --</option>
+        <option value="9A">9A</option>
+        <option value="9B">9B</option>
+        <option value="9C">9C</option>
+        <option value="9D">9D</option>
+        <option value="9E">9E</option>
+        <option value="9F">9F</option>
+      </select>
+    </div>
+    <div class="info-box">
+      <strong>⚠️ Perhatian Penting!</strong>
+      Asesmen terdiri dari 40 soal (90 menit). Jangan berpindah tab atau keluar dari halaman ini. Setiap pelanggaran akan dicatat dan dilaporkan ke guru.
+    </div>
+    <button class="btn-mulai" onclick="mulaiUjian()">Mulai Asesmen →</button>
+    <div style="text-align:center; margin-top:14px;">
+      <span style="font-size:12px; color:#9ca3af;">Guru? </span>
+      <span style="font-size:12px; color:var(--hijau); font-weight:700; cursor:pointer;" onclick="bukaModalGuru()">Masuk Dasbor Guru</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LAYAR UJIAN ===== -->
+<div id="layar-ujian" style="display:none; flex-direction:column;">
+
+  <div class="header-ujian">
+    <div class="header-row">
+      <div>
+        <div class="header-nama" id="header-nama-text">Nama Siswa</div>
+        <div style="font-size:11px; opacity:0.8;" id="header-kelas-text">Kelas</div>
+      </div>
+      <div class="header-timer" id="timer-display">90:00</div>
+    </div>
+    <div class="progres-bar-wrap">
+      <div class="progres-bar" id="progres-bar" style="width:0%"></div>
+    </div>
+    <div class="progres-label" id="progres-label">0 dari 40 soal terjawab</div>
+  </div>
+
+  <div class="seksi-nav" id="seksi-nav">
+    <button class="tab-seksi aktif" onclick="scrollKeSeksi(0)">I. Pilihan Ganda</button>
+    <button class="tab-seksi" onclick="scrollKeSeksi(1)">II. PG Kompleks</button>
+    <button class="tab-seksi" onclick="scrollKeSeksi(2)">III. Benar/Salah</button>
+    <button class="tab-seksi" onclick="scrollKeSeksi(3)">IV. Isian Singkat</button>
+  </div>
+
+  <div class="konten-ujian" id="konten-ujian">
+    <!-- Diisi oleh JS -->
+  </div>
+
+  <div class="nav-bawah">
+    <button class="btn-nav" onclick="scrollKeAtas()">⬆ Atas</button>
+    <button class="btn-nav primer" onclick="konfirmasiKirim()">Kirim Jawaban ✓</button>
+  </div>
+</div>
+
+<!-- ===== LAYAR SELESAI ===== -->
+<div id="layar-selesai" style="display:none; min-height:100vh; background:linear-gradient(135deg,#1a7a4a,#0d4d30); align-items:center; justify-content:center; padding:24px; flex-direction:column;">
+  <div class="kartu-selesai">
+    <div class="ikon-selesai">🎉</div>
+    <h2>Asesmen Selesai!</h2>
+    <p id="teks-selesai">Terima kasih telah mengerjakan asesmen diagnostik IPA. Guru akan melihat hasilmu.</p>
+    <div class="ringkasan-grid" id="ringkasan-grid"></div>
+    <div style="background:#f9fafb; border-radius:12px; padding:14px; font-size:13px; color:var(--abu); line-height:1.6;">
+      Jawaban kamu telah tersimpan. Kamu bisa menutup halaman ini sekarang. 😊
+    </div>
+  </div>
+</div>
+
+<!-- ===== LAYAR GURU ===== -->
+<div id="layar-guru" style="display:none;">
+  <div class="header-guru">
+    <h2>📊 Dasbor Guru</h2>
+    <button class="btn-logout" onclick="logoutGuru()">Keluar</button>
+  </div>
+  <div class="guru-konten">
+    <div class="stats-guru" id="stats-guru"></div>
+    <button class="btn-export" onclick="exportExcel()">
+      📥 Export Rekap ke Excel (.xlsx)
+    </button>
+    <div class="tabel-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama Siswa</th>
+            <th>Kelas</th>
+            <th>PG (10)</th>
+            <th>PGK (10)</th>
+            <th>B/S (10)</th>
+            <th>Isian (10)</th>
+            <th>Total</th>
+            <th>Nilai</th>
+            <th>Waktu</th>
+          </tr>
+        </thead>
+        <tbody id="tabel-hasil"></tbody>
+      </table>
+    </div>
+    <div style="text-align:center; margin-top:16px;">
+      <button onclick="hapusSemua()" style="background:none; border:none; color:#dc2626; font-size:13px; font-weight:700; cursor:pointer; padding:8px;">
+        🗑 Hapus Semua Data
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL GURU ===== -->
+<div id="modal-guru" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; align-items:center; justify-content:center; padding:20px;">
+  <div class="modal-konten">
+    <div style="font-size:40px; margin-bottom:12px;">🔐</div>
+    <h3>Akses Guru</h3>
+    <p>Masukkan PIN untuk mengakses dasbor guru dan rekap hasil siswa.</p>
+    <input type="password" id="input-pin" placeholder="PIN" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+    <div id="error-pin" style="color:#dc2626; font-size:13px; margin-bottom:12px; display:none;">PIN salah! Coba lagi.</div>
+    <div class="modal-btn-grup">
+      <button class="modal-btn" onclick="tutupModalGuru()">Batal</button>
+      <button class="modal-btn primer" onclick="verifikasiPin()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL KONFIRMASI KIRIM ===== -->
+<div id="modal-konfirmasi" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; align-items:center; justify-content:center; padding:20px;">
+  <div class="modal-konten">
+    <div style="font-size:44px; margin-bottom:12px;">📤</div>
+    <h3>Kirim Jawaban?</h3>
+    <p id="teks-konfirmasi">Pastikan semua soal sudah dijawab. Setelah dikirim, jawaban tidak bisa diubah.</p>
+    <div class="modal-btn-grup">
+      <button class="modal-btn" onclick="tutupModalKonfirmasi()">Cek Lagi</button>
+      <button class="modal-btn primer" onclick="kirimJawaban()">Ya, Kirim!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL PERINGATAN ANTI-CONTEK ===== -->
+<div id="modal-peringatan" style="display:none; position:fixed; inset:0; background:rgba(220,38,38,0.85); z-index:2000; align-items:center; justify-content:center; padding:20px;">
+  <div class="peringatan-konten">
+    <div class="ikon-warning">🚨</div>
+    <h3>Pelanggaran Terdeteksi!</h3>
+    <p id="teks-peringatan">Kamu terdeteksi berpindah dari halaman ujian. Aktivitas ini dicatat.</p>
+    <div class="counter-pelanggaran" id="counter-pelanggaran">Pelanggaran ke-1</div>
+    <button class="btn-mulai" onclick="tutupPeringatan()" style="background:var(--merah);">
+      Kembali ke Ujian
+    </button>
+  </div>
+</div>
+
+<!-- ===== OVERLAY FULLSCREEN ===== -->
+<div id="overlay-fs" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:3000; align-items:center; justify-content:center; flex-direction:column; padding:30px; text-align:center; color:white;">
+  <div class="ikon">🖥️</div>
+  <h2>Aktifkan Mode Layar Penuh</h2>
+  <p>Untuk mencegah kecurangan, ujian harus dijalankan dalam mode layar penuh. Klik tombol di bawah untuk melanjutkan.</p>
+  <button class="btn-kembali-fs" onclick="mintaFullscreen()">Aktifkan Layar Penuh</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// ============================================================
+// DATA SOAL
+// ============================================================
+
+const dataSoal = {
+  // ── SEKSI 1: PILIHAN GANDA (10 soal) ──────────────────────
+  pg: {
+    judul: "Bagian I: Pilihan Ganda",
+    instruksi: "Pilihlah satu jawaban yang paling tepat.",
+    stimulus: {
+      tipe: "teks",
+      konten: `<p><strong>Bacalah teks berikut dengan seksama!</strong></p>
+      <p style="margin-top:8px">Tubuh manusia adalah sistem yang luar biasa. Makanan yang kita makan diolah oleh sistem pencernaan, kemudian sari-sari makanan diserap darah dan diedarkan ke seluruh tubuh. Sisa metabolisme seperti urea, karbon dioksida, dan garam mineral harus dikeluarkan oleh sistem ekskresi agar tubuh tetap sehat. Selain itu, benda-benda di sekitar kita memiliki sifat dan karakteristik zat yang berbeda, serta bergerak sesuai hukum fisika yang berlaku.</p>`
+    },
+    soal: [
+      {
+        teks: "Urutan proses pencernaan makanan yang benar di dalam tubuh manusia adalah...",
+        opsi: ["A. Mulut → Kerongkongan → Lambung → Usus halus → Usus besar → Anus", "B. Mulut → Lambung → Kerongkongan → Usus halus → Usus besar → Anus", "C. Mulut → Kerongkongan → Usus halus → Lambung → Usus besar → Anus", "D. Mulut → Lambung → Usus besar → Usus halus → Anus"],
+        kunci: "A"
+      },
+      {
+        teks: "Enzim pepsin yang dihasilkan lambung berfungsi untuk mencerna...",
+        opsi: ["A. Lemak menjadi gliserol dan asam lemak", "B. Amilum menjadi maltosa", "C. Protein menjadi pepton", "D. Glukosa menjadi energi"],
+        kunci: "C"
+      },
+      {
+        teks: "Organ ekskresi manusia yang berfungsi mengeluarkan urea dan air berlebih dari darah adalah...",
+        opsi: ["A. Hati", "B. Paru-paru", "C. Kulit", "D. Ginjal"],
+        kunci: "D"
+      },
+      {
+        teks: "Sebuah benda bergerak dengan kecepatan 10 m/s selama 5 sekon. Jarak yang ditempuh benda adalah...",
+        opsi: ["A. 2 m", "B. 15 m", "C. 50 m", "D. 100 m"],
+        kunci: "C"
+      },
+      {
+        teks: "Zat yang hanya terdiri dari satu jenis unsur disebut...",
+        opsi: ["A. Senyawa", "B. Campuran", "C. Unsur", "D. Larutan"],
+        kunci: "C"
+      },
+      {
+        teks: "Dalam suatu ekosistem sawah, padi dimakan belalang, belalang dimakan katak, katak dimakan ular. Organisme yang berperan sebagai produsen adalah...",
+        opsi: ["A. Belalang", "B. Katak", "C. Ular", "D. Padi"],
+        kunci: "D"
+      },
+      {
+        teks: "Besaran yang satuannya adalah meter (m) dalam sistem SI adalah...",
+        opsi: ["A. Massa", "B. Waktu", "C. Panjang", "D. Suhu"],
+        kunci: "C"
+      },
+      {
+        teks: "Planet yang terdekat dengan Matahari dalam Tata Surya kita adalah...",
+        opsi: ["A. Venus", "B. Bumi", "C. Mars", "D. Merkurius"],
+        kunci: "D"
+      },
+      {
+        teks: "Proses penyerapan sari-sari makanan terjadi di organ...",
+        opsi: ["A. Lambung", "B. Usus halus", "C. Usus besar", "D. Kerongkongan"],
+        kunci: "B"
+      },
+      {
+        teks: "Sebuah mobil bergerak dari kota A ke kota B menempuh jarak 120 km dalam waktu 2 jam. Kecepatan rata-rata mobil tersebut adalah...",
+        opsi: ["A. 40 km/jam", "B. 60 km/jam", "C. 80 km/jam", "D. 240 km/jam"],
+        kunci: "B"
+      }
+    ]
+  },
+
+  // ── SEKSI 2: PILIHAN GANDA KOMPLEKS (10 soal) ─────────────
+  pgk: {
+    judul: "Bagian II: Pilihan Ganda Kompleks",
+    instruksi: "Pilihlah LEBIH DARI SATU jawaban yang benar.",
+    stimulus: {
+      tipe: "teks",
+      konten: `<p><strong>Perhatikan informasi berikut!</strong></p>
+      <p style="margin-top:8px">Ilmu Pengetahuan Alam mencakup berbagai fenomena yang saling berkaitan. Sistem organ dalam tubuh bekerja sama, ekosistem menunjukkan interaksi antar makhluk hidup, dan besaran fisika digunakan untuk mengukur berbagai fenomena alam. Memahami konsep-konsep ini secara menyeluruh sangat penting bagi kehidupan sehari-hari.</p>`
+    },
+    soal: [
+      {
+        teks: "Berikut yang merupakan organ sistem pencernaan manusia adalah... (pilih yang benar)",
+        opsi: ["A. Mulut", "B. Jantung", "C. Lambung", "D. Usus halus", "E. Paru-paru"],
+        kunci: ["A", "C", "D"]
+      },
+      {
+        teks: "Fungsi hati sebagai organ ekskresi adalah... (pilih yang benar)",
+        opsi: ["A. Menghasilkan empedu untuk mencerna lemak", "B. Menguraikan sel darah merah yang rusak", "C. Menghasilkan insulin", "D. Merombak hemoglobin menjadi bilirubin"],
+        kunci: ["A", "B", "D"]
+      },
+      {
+        teks: "Pernyataan yang benar tentang gerak lurus beraturan (GLB) adalah... (pilih yang benar)",
+        opsi: ["A. Kecepatan tetap", "B. Percepatan = 0", "C. Jarak bertambah tidak teratur", "D. Grafik jarak-waktu berupa garis lurus"],
+        kunci: ["A", "B", "D"]
+      },
+      {
+        teks: "Yang termasuk sifat fisika suatu zat adalah... (pilih yang benar)",
+        opsi: ["A. Warna", "B. Mudah terbakar", "C. Titik didih", "D. Bereaksi dengan asam", "E. Kekerasan"],
+        kunci: ["A", "C", "E"]
+      },
+      {
+        teks: "Komponen biotik dalam ekosistem meliputi... (pilih yang benar)",
+        opsi: ["A. Bakteri pengurai", "B. Air sungai", "C. Tanaman paku", "D. Batu karang", "E. Serangga"],
+        kunci: ["A", "C", "E"]
+      },
+      {
+        teks: "Besaran pokok dalam sistem SI adalah... (pilih yang benar)",
+        opsi: ["A. Panjang", "B. Luas", "C. Massa", "D. Kecepatan", "E. Waktu"],
+        kunci: ["A", "C", "E"]
+      },
+      {
+        teks: "Planet-planet dalam Tata Surya yang termasuk planet dalam (berada di antara Matahari dan asteroid belt) adalah... (pilih yang benar)",
+        opsi: ["A. Merkurius", "B. Jupiter", "C. Venus", "D. Bumi", "E. Saturnus"],
+        kunci: ["A", "C", "D"]
+      },
+      {
+        teks: "Proses yang terjadi dalam sistem ekskresi ginjal meliputi... (pilih yang benar)",
+        opsi: ["A. Filtrasi di glomerulus", "B. Sintesis protein", "C. Reabsorpsi zat berguna", "D. Augmentasi zat sisa"],
+        kunci: ["A", "C", "D"]
+      },
+      {
+        teks: "Hubungan antara organisme dalam ekosistem yang bersifat mutualisme adalah... (pilih yang benar)",
+        opsi: ["A. Lebah dengan bunga", "B. Kutu dengan kepala manusia", "C. Bakteri Rhizobium dengan akar tanaman kacang-kacangan", "D. Cacing di usus manusia"],
+        kunci: ["A", "C"]
+      },
+      {
+        teks: "Alat ukur yang digunakan untuk mengukur panjang adalah... (pilih yang benar)",
+        opsi: ["A. Termometer", "B. Mistar", "C. Jangka sorong", "D. Neraca", "E. Mikrometer sekrup"],
+        kunci: ["B", "C", "E"]
+      }
+    ]
+  },
+
+  // ── SEKSI 3: BENAR / SALAH (10 soal) ─────────────────────
+  bs: {
+    judul: "Bagian III: Benar atau Salah",
+    instruksi: "Tentukan apakah pernyataan berikut BENAR atau SALAH.",
+    stimulus: {
+      tipe: "teks",
+      konten: `<p><strong>Cermati pernyataan-pernyataan berikut!</strong></p>
+      <p style="margin-top:8px">Dalam mempelajari IPA, kita sering menemukan pernyataan-pernyataan yang perlu dianalisis kebenarannya. Bacalah setiap pernyataan dengan teliti dan tentukan apakah pernyataan tersebut benar atau salah berdasarkan konsep IPA yang telah kamu pelajari.</p>`
+    },
+    soal: [
+      { teks: "Usus besar berfungsi menyerap air dari sisa makanan sehingga feses menjadi padat.", kunci: "B" },
+      { teks: "Keringat yang keluar melalui kulit mengandung urea dan garam mineral, sehingga kulit termasuk organ ekskresi.", kunci: "B" },
+      { teks: "Benda yang bergerak dengan kecepatan tetap 20 m/s berarti memiliki percepatan 20 m/s².", kunci: "S" },
+      { teks: "Air (H₂O) termasuk senyawa karena tersusun dari dua jenis unsur yang berbeda yaitu hidrogen dan oksigen.", kunci: "B" },
+      { teks: "Dalam rantai makanan, energi mengalir dari konsumen ke produsen.", kunci: "S" },
+      { teks: "Kilogram (kg) adalah satuan besaran pokok massa dalam sistem SI.", kunci: "B" },
+      { teks: "Bumi mengelilingi Matahari dalam waktu 365,25 hari yang disebut revolusi Bumi.", kunci: "B" },
+      { teks: "Enzim amilase dalam mulut berfungsi mencerna protein menjadi asam amino.", kunci: "S" },
+      { teks: "Simbiosis parasitisme adalah hubungan antara dua organisme di mana keduanya mendapat keuntungan.", kunci: "S" },
+      { teks: "Jangka sorong dapat mengukur panjang dengan ketelitian hingga 0,1 mm (0,01 cm).", kunci: "B" }
+    ]
+  },
+
+  // ── SEKSI 4: ISIAN SINGKAT (10 soal) ──────────────────────
+  is: {
+    judul: "Bagian IV: Isian Singkat",
+    instruksi: "Isilah titik-titik dengan jawaban yang tepat dan singkat.",
+    stimulus: {
+      tipe: "teks",
+      konten: `<p><strong>Lengkapi pernyataan berikut dengan jawaban yang singkat dan tepat!</strong></p>
+      <p style="margin-top:8px">Gunakan pengetahuanmu tentang sistem pencernaan, sistem ekskresi, gerak benda, zat dan sifatnya, ekosistem, pengukuran, serta tata surya untuk menjawab soal-soal isian singkat berikut. Tuliskan jawaban dengan jelas.</p>`
+    },
+    soal: [
+      { teks: "Organ pencernaan yang menghasilkan enzim pepsin dan asam klorida (HCl) adalah ........", kunci: "lambung" },
+      { teks: "Unit fungsional terkecil pada ginjal yang berperan dalam penyaringan darah disebut ........", kunci: "nefron" },
+      { teks: "Sebuah sepeda menempuh jarak 300 meter dalam waktu 60 detik. Kecepatan sepeda tersebut adalah ........ m/s", kunci: "5" },
+      { teks: "Zat tunggal yang tidak dapat diuraikan lagi menjadi zat yang lebih sederhana melalui reaksi kimia disebut ........", kunci: "unsur" },
+      { teks: "Organisme yang menguraikan sisa-sisa makhluk hidup yang telah mati dalam ekosistem disebut ........", kunci: "dekomposer" },
+      { teks: "Satuan besaran waktu dalam sistem SI adalah ........", kunci: "sekon" },
+      { teks: "Planet terbesar dalam Tata Surya kita adalah ........", kunci: "jupiter" },
+      { teks: "Proses pencernaan yang dilakukan oleh gigi, lidah, dan gerakan lambung disebut pencernaan ........", kunci: "mekanik" },
+      { teks: "Paru-paru mengeluarkan sisa metabolisme berupa gas ........ dan uap air.", kunci: "karbon dioksida" },
+      { teks: "Alat yang digunakan untuk mengukur massa benda di laboratorium adalah ........", kunci: "neraca" }
+    ]
+  }
+};
+
+// ============================================================
+// STATE APLIKASI
+// ============================================================
+
+let state = {
+  nama: "",
+  kelas: "",
+  jawaban: { pg: {}, pgk: {}, bs: {}, is: {} },
+  pelanggaran: 0,
+  waktuMulai: null,
+  timerInterval: null,
+  sisaWaktu: 90 * 60, // 90 menit
+  sudahKirim: false
+};
+
+const PIN_GURU = "9999";
+const STORAGE_KEY = "asesmen_ipa_kelas9_hasil";
+
+// ============================================================
+// MULAI UJIAN
+// ============================================================
+
+function mulaiUjian() {
+  const nama = document.getElementById("input-nama").value.trim();
+  const kelas = document.getElementById("input-kelas").value;
+
+  if (!nama) { alert("Harap masukkan nama lengkap kamu!"); return; }
+  if (!kelas) { alert("Harap pilih kelas kamu!"); return; }
+
+  state.nama = nama;
+  state.kelas = kelas;
+  state.waktuMulai = new Date();
+
+  // Tampilkan layar ujian
+  document.getElementById("layar-mulai").style.display = "none";
+  const layarUjian = document.getElementById("layar-ujian");
+  layarUjian.style.display = "flex";
+
+  document.getElementById("header-nama-text").textContent = nama;
+  document.getElementById("header-kelas-text").textContent = "Kelas " + kelas;
+
+  // Render soal
+  renderSemua();
+
+  // Mulai timer
+  mulaiTimer();
+
+  // Pasang penjaga anti-contek
+  pasangAntiContek();
+
+  // Minta fullscreen
+  mintaFullscreen();
+}
+
+// ============================================================
+// RENDER SOAL
+// ============================================================
+
+function renderSemua() {
+  const container = document.getElementById("konten-ujian");
+  container.innerHTML = "";
+
+  // Seksi PG
+  container.appendChild(buatSeksi("pg", dataSoal.pg, 1));
+  // Seksi PGK
+  container.appendChild(buatSeksi("pgk", dataSoal.pgk, 11));
+  // Seksi BS
+  container.appendChild(buatSeksi("bs", dataSoal.bs, 21));
+  // Seksi IS
+  container.appendChild(buatSeksi("is", dataSoal.is, 31));
+}
+
+function buatSeksi(tipe, data, nomorMulai) {
+  const wrap = document.createElement("div");
+  wrap.id = "seksi-" + tipe;
+
+  // Header seksi
+  const hdr = document.createElement("div");
+  hdr.className = "seksi-header";
+  hdr.innerHTML = `<div class="seksi-judul">📋 ${data.judul}</div><div class="seksi-sub">${data.instruksi}</div>`;
+  wrap.appendChild(hdr);
+
+  // Stimulus
+  const stim = document.createElement("div");
+  stim.className = "stimulus-box";
+  stim.innerHTML = `<div class="stimulus-label">📖 Stimulus / Bacaan</div>${data.stimulus.konten}`;
+  wrap.appendChild(stim);
+
+  // Soal
+  data.soal.forEach((s, i) => {
+    const nomor = nomorMulai + i;
+    if (tipe === "pg") wrap.appendChild(buatKartuPG(s, i, nomor));
+    else if (tipe === "pgk") wrap.appendChild(buatKartuPGK(s, i, nomor));
+    else if (tipe === "bs") wrap.appendChild(buatKartuBS(s, i, nomor));
+    else if (tipe === "is") wrap.appendChild(buatKartuIS(s, i, nomor));
+  });
+
+  return wrap;
+}
+
+// PG
+function buatKartuPG(soal, idx, nomor) {
+  const div = document.createElement("div");
+  div.className = "kartu-soal";
+  div.id = `soal-pg-${idx}`;
+
+  let opsiHtml = soal.opsi.map(o => {
+    const huruf = o.charAt(0);
+    const teks = o.substring(3);
+    const dipilih = state.jawaban.pg[idx] === huruf ? "dipilih" : "";
+    return `<div class="opsi-pg ${dipilih}" onclick="piliPG(${idx}, '${huruf}', this)">
+      <div class="opsi-huruf">${huruf}</div>
+      <div class="opsi-teks">${teks}</div>
+    </div>`;
+  }).join("");
+
+  div.innerHTML = `
+    <div class="soal-header">
+      <div class="nomor-soal">${nomor}</div>
+      <div class="soal-teks">${soal.teks}</div>
+    </div>
+    <div class="opsi-wrap">${opsiHtml}</div>`;
+  return div;
+}
+
+function piliPG(idx, huruf, el) {
+  state.jawaban.pg[idx] = huruf;
+  const wrap = el.closest(".kartu-soal");
+  wrap.querySelectorAll(".opsi-pg").forEach(o => o.classList.remove("dipilih"));
+  el.classList.add("dipilih");
+  wrap.classList.add("terjawab");
+  updateProgres();
+}
+
+// PGK
+function buatKartuPGK(soal, idx, nomor) {
+  const div = document.createElement("div");
+  div.className = "kartu-soal";
+  div.id = `soal-pgk-${idx}`;
+
+  if (!state.jawaban.pgk[idx]) state.jawaban.pgk[idx] = [];
+
+  let opsiHtml = soal.opsi.map(o => {
+    const huruf = o.charAt(0);
+    const teks = o.substring(3);
+    const dipilih = (state.jawaban.pgk[idx] || []).includes(huruf) ? "dipilih" : "";
+    return `<div class="opsi-pgk ${dipilih}" onclick="piliPGK(${idx}, '${huruf}', this)">
+      <div class="kotak-centang">${dipilih ? "✓" : ""}</div>
+      <div class="opsi-teks">${teks}</div>
+    </div>`;
+  }).join("");
+
+  div.innerHTML = `
+    <div class="soal-header">
+      <div class="nomor-soal">${nomor}</div>
+      <div class="soal-teks">${soal.teks}</div>
+    </div>
+    <div class="pgk-instruksi">☑ Pilih semua jawaban yang benar (boleh lebih dari satu)</div>
+    <div class="opsi-wrap">${opsiHtml}</div>`;
+  return div;
+}
+
+function piliPGK(idx, huruf, el) {
+  if (!state.jawaban.pgk[idx]) state.jawaban.pgk[idx] = [];
+  const arr = state.jawaban.pgk[idx];
+  const pos = arr.indexOf(huruf);
+  const kotak = el.querySelector(".kotak-centang");
+  if (pos === -1) {
+    arr.push(huruf);
+    el.classList.add("dipilih");
+    kotak.textContent = "✓";
+  } else {
+    arr.splice(pos, 1);
+    el.classList.remove("dipilih");
+    kotak.textContent = "";
+  }
+  const wrap = el.closest(".kartu-soal");
+  wrap.classList.toggle("terjawab", arr.length > 0);
+  updateProgres();
+}
+
+// BS
+function buatKartuBS(soal, idx, nomor) {
+  const div = document.createElement("div");
+  div.className = "kartu-soal";
+  div.id = `soal-bs-${idx}`;
+
+  const jawaban = state.jawaban.bs[idx];
+  const bBenar = jawaban === "B" ? "dipilih" : "";
+  const bSalah = jawaban === "S" ? "dipilih" : "";
+
+  div.innerHTML = `
+    <div class="soal-header">
+      <div class="nomor-soal">${nomor}</div>
+      <div class="soal-teks">${soal.teks}</div>
+    </div>
+    <div class="bs-opsi-wrap">
+      <button class="btn-bs benar ${bBenar}" onclick="piliBS(${idx}, 'B', this)">✅ BENAR</button>
+      <button class="btn-bs salah ${bSalah}" onclick="piliBS(${idx}, 'S', this)">❌ SALAH</button>
+    </div>`;
+  return div;
+}
+
+function piliBS(idx, val, el) {
+  state.jawaban.bs[idx] = val;
+  const wrap = el.closest(".kartu-soal");
+  wrap.querySelectorAll(".btn-bs").forEach(b => b.classList.remove("dipilih"));
+  el.classList.add("dipilih");
+  wrap.classList.add("terjawab");
+  updateProgres();
+}
+
+// IS
+function buatKartuIS(soal, idx, nomor) {
+  const div = document.createElement("div");
+  div.className = "kartu-soal";
+  div.id = `soal-is-${idx}`;
+
+  div.innerHTML = `
+    <div class="soal-header">
+      <div class="nomor-soal">${nomor}</div>
+      <div class="soal-teks">${soal.teks}</div>
+    </div>
+    <input class="isian-input" type="text" placeholder="Tulis jawaban kamu di sini..." 
+      value="${state.jawaban.is[idx] || ""}"
+      oninput="isianInput(${idx}, this.value)"
+      autocomplete="off" autocorrect="off" spellcheck="false">`;
+  return div;
+}
+
+function isianInput(idx, val) {
+  state.jawaban.is[idx] = val;
+  const wrap = document.getElementById(`soal-is-${idx}`);
+  if (wrap) wrap.classList.toggle("terjawab", val.trim().length > 0);
+  updateProgres();
+}
+
+// ============================================================
+// PROGRES
+// ============================================================
+
+function hitungTerjawab() {
+  let n = 0;
+  for (let i = 0; i < 10; i++) if (state.jawaban.pg[i]) n++;
+  for (let i = 0; i < 10; i++) if (state.jawaban.pgk[i] && state.jawaban.pgk[i].length > 0) n++;
+  for (let i = 0; i < 10; i++) if (state.jawaban.bs[i]) n++;
+  for (let i = 0; i < 10; i++) if (state.jawaban.is[i] && state.jawaban.is[i].trim()) n++;
+  return n;
+}
+
+function updateProgres() {
+  const n = hitungTerjawab();
+  const pct = Math.round((n / 40) * 100);
+  document.getElementById("progres-bar").style.width = pct + "%";
+  document.getElementById("progres-label").textContent = `${n} dari 40 soal terjawab`;
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+
+function mulaiTimer() {
+  state.timerInterval = setInterval(() => {
+    state.sisaWaktu--;
+    if (state.sisaWaktu <= 0) {
+      clearInterval(state.timerInterval);
+      kirimJawaban(true);
+      return;
+    }
+    const mnt = Math.floor(state.sisaWaktu / 60).toString().padStart(2, "0");
+    const dtk = (state.sisaWaktu % 60).toString().padStart(2, "0");
+    const el = document.getElementById("timer-display");
+    el.textContent = `${mnt}:${dtk}`;
+    if (state.sisaWaktu <= 300) el.classList.add("warning");
+  }, 1000);
+}
+
+// ============================================================
+// ANTI-CONTEK
+// ============================================================
+
+function pasangAntiContek() {
+  // Visibility change
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !state.sudahKirim) {
+      state.pelanggaran++;
+      simpanPelanggaran();
+      tampilkanPeringatan("Kamu keluar dari halaman ujian!");
+    }
+  });
+
+  // Blur (focus lost)
+  window.addEventListener("blur", () => {
+    if (!state.sudahKirim) {
+      state.pelanggaran++;
+      simpanPelanggaran();
+    }
+  });
+
+  // Fullscreen change
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && !state.sudahKirim) {
+      document.getElementById("overlay-fs").style.display = "flex";
+    }
+  });
+
+  // Klik kanan
+  document.addEventListener("contextmenu", e => e.preventDefault());
+
+  // Copy-paste
+  document.addEventListener("copy", e => e.preventDefault());
+  document.addEventListener("cut", e => e.preventDefault());
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && ["c","v","x","p","s","a","f","u"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+    if (e.key === "F12" || e.key === "F5") e.preventDefault();
+  });
+}
+
+function tampilkanPeringatan(pesan) {
+  document.getElementById("teks-peringatan").textContent = pesan + " Aktivitas ini dicatat oleh sistem.";
+  document.getElementById("counter-pelanggaran").textContent = `Pelanggaran ke-${state.pelanggaran}`;
+  document.getElementById("modal-peringatan").style.display = "flex";
+}
+
+function tutupPeringatan() {
+  document.getElementById("modal-peringatan").style.display = "none";
+}
+
+function simpanPelanggaran() {
+  // Update di storage jika sudah ada data
+  const hasil = ambilHasil();
+  // akan di-update saat submit
+}
+
+// ============================================================
+// FULLSCREEN
+// ============================================================
+
+function mintaFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) {
+    el.requestFullscreen().then(() => {
+      document.getElementById("overlay-fs").style.display = "none";
+    }).catch(() => {
+      // Mobile mungkin tidak support
+      document.getElementById("overlay-fs").style.display = "none";
+    });
+  } else {
+    document.getElementById("overlay-fs").style.display = "none";
+  }
+}
+
+// ============================================================
+// KIRIM
+// ============================================================
+
+function konfirmasiKirim() {
+  const n = hitungTerjawab();
+  const belum = 40 - n;
+  const el = document.getElementById("teks-konfirmasi");
+  if (belum > 0) {
+    el.textContent = `⚠️ Masih ada ${belum} soal yang belum dijawab. Yakin ingin mengirim?`;
+  } else {
+    el.textContent = "Semua soal sudah dijawab. Yakin ingin mengirim jawaban?";
+  }
+  document.getElementById("modal-konfirmasi").style.display = "flex";
+}
+
+function tutupModalKonfirmasi() {
+  document.getElementById("modal-konfirmasi").style.display = "none";
+}
+
+function kirimJawaban(otomatis = false) {
+  if (state.sudahKirim) return;
+  state.sudahKirim = true;
+  tutupModalKonfirmasi();
+  clearInterval(state.timerInterval);
+
+  if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+
+  // Hitung skor
+  const skor = hitungSkor();
+  const waktuSelesai = new Date();
+  const durasi = Math.floor((waktuSelesai - state.waktuMulai) / 1000);
+  const mnt = Math.floor(durasi / 60);
+  const dtk = durasi % 60;
+
+  // Simpan ke storage
+  const entri = {
+    id: Date.now(),
+    nama: state.nama,
+    kelas: state.kelas,
+    waktu: waktuSelesai.toLocaleString("id-ID"),
+    durasi: `${mnt}m ${dtk}s`,
+    skor_pg: skor.pg,
+    skor_pgk: skor.pgk,
+    skor_bs: skor.bs,
+    skor_is: skor.is,
+    total: skor.total,
+    nilai: Math.round(skor.total * 100 / 40),
+    pelanggaran: state.pelanggaran,
+    jawaban: state.jawaban
+  };
+
+  simpanHasil(entri);
+
+  // Tampilkan layar selesai
+  document.getElementById("layar-ujian").style.display = "none";
+  const layarSelesai = document.getElementById("layar-selesai");
+  layarSelesai.style.display = "flex";
+
+  document.getElementById("teks-selesai").textContent =
+    `Halo ${state.nama}! Asesmen kamu sudah tersimpan. Guru akan memeriksa hasilmu. Terima kasih! 🌟`;
+
+  document.getElementById("ringkasan-grid").innerHTML = `
+    <div class="ringkasan-item"><div class="angka">${hitungTerjawab()}</div><div class="label">Soal Dijawab</div></div>
+    <div class="ringkasan-item"><div class="angka">${skor.total}</div><div class="label">Jawaban Benar</div></div>
+    <div class="ringkasan-item"><div class="angka">${entri.nilai}</div><div class="label">Skor (0-100)</div></div>
+    <div class="ringkasan-item"><div class="angka">${mnt}m</div><div class="label">Waktu</div></div>
+  `;
+}
+
+function hitungSkor() {
+  let pg = 0, pgk = 0, bs = 0, is = 0;
+
+  // PG
+  dataSoal.pg.soal.forEach((s, i) => {
+    if (state.jawaban.pg[i] === s.kunci) pg++;
+  });
+
+  // PGK - benar jika semua pilihan tepat
+  dataSoal.pgk.soal.forEach((s, i) => {
+    const jaw = (state.jawaban.pgk[i] || []).sort().join(",");
+    const kunci = [...s.kunci].sort().join(",");
+    if (jaw === kunci) pgk++;
+  });
+
+  // BS
+  dataSoal.bs.soal.forEach((s, i) => {
+    if (state.jawaban.bs[i] === s.kunci) bs++;
+  });
+
+  // IS - case insensitive, trim
+  dataSoal.is.soal.forEach((s, i) => {
+    const jaw = (state.jawaban.is[i] || "").trim().toLowerCase();
+    const kunci = s.kunci.toLowerCase();
+    // Cek exact atau termasuk kata kunci
+    if (jaw === kunci || jaw.includes(kunci) || kunci.includes(jaw)) is++;
+  });
+
+  return { pg, pgk, bs, is, total: pg + pgk + bs + is };
+}
+
+// ============================================================
+// STORAGE
+// ============================================================
+
+function ambilHasil() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch { return []; }
+}
+
+function simpanHasil(entri) {
+  const arr = ambilHasil();
+  arr.push(entri);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+}
+
+// ============================================================
+// GURU
+// ============================================================
+
+function bukaModalGuru() {
+  document.getElementById("input-pin").value = "";
+  document.getElementById("error-pin").style.display = "none";
+  document.getElementById("modal-guru").style.display = "flex";
+  setTimeout(() => document.getElementById("input-pin").focus(), 100);
+}
+
+function tutupModalGuru() {
+  document.getElementById("modal-guru").style.display = "none";
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && document.getElementById("modal-guru").style.display === "flex") {
+    verifikasiPin();
+  }
+});
+
+function verifikasiPin() {
+  const pin = document.getElementById("input-pin").value;
+  if (pin === PIN_GURU) {
+    tutupModalGuru();
+    tampilkanDasborGuru();
+  } else {
+    document.getElementById("error-pin").style.display = "block";
+    document.getElementById("input-pin").value = "";
+    document.getElementById("input-pin").focus();
+  }
+}
+
+function tampilkanDasborGuru() {
+  document.getElementById("layar-mulai").style.display = "none";
+  document.getElementById("layar-ujian").style.display = "none";
+  document.getElementById("layar-selesai").style.display = "none";
+  document.getElementById("layar-guru").style.display = "block";
+
+  refreshDasbor();
+}
+
+function refreshDasbor() {
+  const data = ambilHasil();
+
+  // Stats
+  const rata = data.length ? Math.round(data.reduce((s, d) => s + d.nilai, 0) / data.length) : 0;
+  const tTinggi = data.filter(d => d.nilai >= 75).length;
+  document.getElementById("stats-guru").innerHTML = `
+    <div class="stat-kartu"><div class="angka">${data.length}</div><div class="label">Peserta</div></div>
+    <div class="stat-kartu"><div class="angka">${rata}</div><div class="label">Rata-rata</div></div>
+    <div class="stat-kartu"><div class="angka">${tTinggi}</div><div class="label">Di atas 75</div></div>
+  `;
+
+  // Tabel
+  const tbody = document.getElementById("tabel-hasil");
+  if (data.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:#9ca3af;">Belum ada data siswa.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.map((d, i) => {
+    let kel = "";
+    if (d.nilai >= 75) kel = "tinggi";
+    else if (d.nilai >= 50) kel = "sedang";
+    else kel = "rendah";
+
+    return `<tr>
+      <td>${i + 1}</td>
+      <td><strong>${d.nama}</strong></td>
+      <td><span class="badge-kelas">${d.kelas}</span></td>
+      <td>${d.skor_pg}/10</td>
+      <td>${d.skor_pgk}/10</td>
+      <td>${d.skor_bs}/10</td>
+      <td>${d.skor_is}/10</td>
+      <td>${d.total}/40</td>
+      <td><span class="badge-skor ${kel}">${d.nilai}</span></td>
+      <td style="font-size:12px; color:#6b7280;">${d.waktu}</td>
+    </tr>`;
+  }).join("");
+}
+
+function logoutGuru() {
+  document.getElementById("layar-guru").style.display = "none";
+  document.getElementById("layar-mulai").style.display = "flex";
+}
+
+// ============================================================
+// EXPORT EXCEL
+// ============================================================
+
+function exportExcel() {
+  const data = ambilHasil();
+  if (data.length === 0) { alert("Belum ada data untuk diekspor!"); return; }
+
+  const rows = [
+    ["No", "Nama Siswa", "Kelas", "PG (10)", "PGK (10)", "B/S (10)", "Isian (10)", "Total (40)", "Nilai (0-100)", "Kategori", "Waktu", "Durasi", "Pelanggaran"]
+  ];
+
+  data.forEach((d, i) => {
+    let kat = d.nilai >= 75 ? "Tinggi" : d.nilai >= 50 ? "Sedang" : "Rendah";
+    rows.push([
+      i + 1, d.nama, d.kelas,
+      d.skor_pg, d.skor_pgk, d.skor_bs, d.skor_is,
+      d.total, d.nilai, kat,
+      d.waktu, d.durasi, d.pelanggaran || 0
+    ]);
+  });
+
+  // Baris ringkasan
+  rows.push([]);
+  const rata = Math.round(data.reduce((s, d) => s + d.nilai, 0) / data.length);
+  rows.push(["", "RATA-RATA", "", "", "", "", "", "", rata, "", "", "", ""]);
+
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+
+  // Lebar kolom
+  ws["!cols"] = [
+    {wch:5},{wch:25},{wch:8},{wch:10},{wch:10},{wch:10},{wch:10},{wch:12},{wch:14},{wch:10},{wch:20},{wch:10},{wch:14}
+  ];
+
+  XLSX.utils.book_append_sheet(wb, ws, "Rekap Asesmen");
+
+  // Sheet detail per seksi
+  const ws2 = XLSX.utils.aoa_to_sheet([
+    ["Keterangan Penilaian"],
+    ["Bagian", "Jenis Soal", "Jumlah", "Skor per soal"],
+    ["I", "Pilihan Ganda", 10, 1],
+    ["II", "Pilihan Ganda Kompleks", 10, 1],
+    ["III", "Benar/Salah", 10, 1],
+    ["IV", "Isian Singkat", 10, 1],
+    ["", "TOTAL", 40, ""],
+    [],
+    ["Kategori Nilai"],
+    ["Tinggi", ">= 75"],
+    ["Sedang", "50 - 74"],
+    ["Rendah", "< 50"]
+  ]);
+  XLSX.utils.book_append_sheet(wb, ws2, "Keterangan");
+
+  const tgl = new Date().toLocaleDateString("id-ID").replace(/\//g, "-");
+  XLSX.writeFile(wb, `Rekap_Asesmen_IPA9_${tgl}.xlsx`);
+}
+
+function hapusSemua() {
+  if (confirm("Yakin hapus semua data hasil siswa? Tindakan ini tidak bisa dibatalkan!")) {
+    localStorage.removeItem(STORAGE_KEY);
+    refreshDasbor();
+  }
+}
+
+// ============================================================
+// NAVIGASI
+// ============================================================
+
+function scrollKeSeksi(idx) {
+  const ids = ["seksi-pg", "seksi-pgk", "seksi-bs", "seksi-is"];
+  const el = document.getElementById(ids[idx]);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  document.querySelectorAll(".tab-seksi").forEach((t, i) => {
+    t.classList.toggle("aktif", i === idx);
+  });
+}
+
+function scrollKeAtas() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
